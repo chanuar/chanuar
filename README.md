@@ -5,8 +5,10 @@
   </picture>
 </a>
 
-<br>
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1600&color=B9B1FF&width=520&lines=Building+internal+tools+at+Bitbox+%2F+IKEA;Setting+up+how+my+team+works+with+AI+agents;Tracking+a+tag+through+a+pharmacy+with+UWB;Syncing+my+League+skins+to+Supabase">
+  <img alt="Building internal tools at Bitbox / IKEA. Setting up how my team works with AI agents. Tracking a tag through a pharmacy with UWB. Syncing my League skins to Supabase." src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1600&color=5B4FD1&width=520&lines=Building+internal+tools+at+Bitbox+%2F+IKEA;Setting+up+how+my+team+works+with+AI+agents;Tracking+a+tag+through+a+pharmacy+with+UWB;Syncing+my+League+skins+to+Supabase">
+</picture>
 
 Full-stack developer at **Bitbox / IKEA**. I build tools for the support team and I'm setting up how the department works with AI agents. Studying Computer Engineering remotely on the side.
 
