@@ -1,5 +1,5 @@
 // Generates the README images in light and dark: node assets/build.mjs
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,12 +10,12 @@ const themes = {
   dark: {
     bg: '#131319', surface: '#23232d', surface2: '#2c2b37', line: '#42414c',
     text: '#f2efea', muted: '#bfbac6', faint: '#8a8594', accent: '#b9b1ff',
-    paper: '#f2efea', photo: '#2c2b37', photoInk: '#4a4858',
+
   },
   light: {
     bg: '#f6f4f0', surface: '#ebe8e2', surface2: '#e0dcd4', line: '#cfcbd6',
     text: '#17161d', muted: '#5d5966', faint: '#8d8996', accent: '#5b4fd1',
-    paper: '#ffffff', photo: '#d9d4cc', photoInk: '#b9b3a9',
+
   },
 };
 
@@ -88,178 +88,46 @@ function header(T) {
 }
 
 // ---------- project cards ----------
+// Each card frames a real screenshot from assets/shots (1440x960), cropped to the visual area.
 
-const W = 480, H = 296, PAD = 20;
-const V = { x: PAD, y: PAD, w: W - PAD * 2, h: 172 }; // visual area
+const W = 480, H = 324, PAD = 20;
+const V = { x: PAD, y: PAD, w: W - PAD * 2, h: 200 };
 
-function card(T, { id, name, desc, stack, visual }) {
+function shot(file, crop) {
+  const data = readFileSync(join(out, 'shots', file)).toString('base64');
+  const s = V.w / crop.w;
+  return `<image href="data:image/jpeg;base64,${data}" x="${r(V.x - crop.x * s)}" y="${r(V.y - crop.y * s)}" width="${r(1440 * s)}" height="${r(960 * s)}" preserveAspectRatio="none"/>`;
+}
+
+function card(T, { id, name, desc, stack, file, crop }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t-${id} d-${id}">
   <title id="t-${id}">${name}</title>
   <desc id="d-${id}">${desc}</desc>
-  <defs><clipPath id="clip-${id}"><rect x="${V.x}" y="${V.y}" width="${V.w}" height="${V.h}" rx="10"/></clipPath></defs>
+  <defs><clipPath id="clip-${id}"><rect x="${V.x}" y="${V.y}" width="${V.w}" height="${V.h}" rx="8"/></clipPath></defs>
   <rect width="${W}" height="${H}" rx="14" fill="${T.bg}"/>
   <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="13.5" fill="none" stroke="${T.line}"/>
-  <rect x="${V.x}" y="${V.y}" width="${V.w}" height="${V.h}" rx="10" fill="${T.surface}"/>
-  <g clip-path="url(#clip-${id})">
-${visual}
-  </g>
-  <text x="${PAD}" y="228" font-family="${SANS}" font-size="20" font-weight="600" fill="${T.text}">${name}</text>
-  <text x="${PAD}" y="252" font-family="${SANS}" font-size="14" fill="${T.muted}">${desc}</text>
-  <text x="${PAD}" y="276" font-family="${MONO}" font-size="12" fill="${T.faint}">${stack}</text>
+  <g clip-path="url(#clip-${id})">${shot(file, crop)}</g>
+  <rect x="${V.x + 0.5}" y="${V.y + 0.5}" width="${V.w - 1}" height="${V.h - 1}" rx="7.5" fill="none" stroke="${T.text}" stroke-opacity=".1"/>
+  <text x="${PAD}" y="${V.y + V.h + 36}" font-family="${SANS}" font-size="20" font-weight="600" fill="${T.text}">${name}</text>
+  <text x="${PAD}" y="${V.y + V.h + 60}" font-family="${SANS}" font-size="14" fill="${T.muted}">${desc}</text>
+  <text x="${PAD}" y="${V.y + V.h + 84}" font-family="${MONO}" font-size="12" fill="${T.faint}">${stack}</text>
 </svg>
 `;
 }
 
-// Skinfolio: a collection grid, owned vs missing, with rarity marks
-function skinfolio(T) {
-  const cols = 9, rows = 3, tw = 38, th = 44, gap = 8;
-  const x0 = V.x + (V.w - (cols * tw + (cols - 1) * gap)) / 2;
-  const y0 = V.y + (V.h - (rows * th + (rows - 1) * gap)) / 2;
-  const owned = '110110111011101101110010111';
-  const rarity = '201010020100102001000102010'; // 2 legendary, 1 epic, 0 standard
-  const selected = 12;
-  const tiles = [];
-  for (let i = 0; i < cols * rows; i++) {
-    const x = x0 + (i % cols) * (tw + gap), y = y0 + Math.floor(i / cols) * (th + gap);
-    if (owned[i] === '1') {
-      const dot = rarity[i] === '2' ? T.accent : rarity[i] === '1' ? T.text : T.faint;
-      tiles.push(`<rect x="${r(x)}" y="${y}" width="${tw}" height="${th}" rx="6" fill="${T.surface2}"/>`);
-      tiles.push(`<path d="M${r(x + 4)} ${y + th - 4} l10 -14 l7 8 l5 -6 l12 12 z" fill="${T.photoInk}" opacity=".7"/>`);
-      tiles.push(`<circle cx="${r(x + tw - 8)}" cy="${y + 8}" r="3" fill="${dot}"/>`);
-    } else {
-      tiles.push(`<rect x="${r(x + 0.5)}" y="${y + 0.5}" width="${tw - 1}" height="${th - 1}" rx="5.5" fill="none" stroke="${T.line}" stroke-dasharray="3 3"/>`);
-    }
-    if (i === selected) tiles.push(`<rect x="${r(x - 2.5)}" y="${y - 2.5}" width="${tw + 5}" height="${th + 5}" rx="8" fill="none" stroke="${T.accent}" stroke-width="1.5"/>`);
-  }
-  return tiles.map((t) => '    ' + t).join('\n');
-}
-
-// MenuBox: picking dishes on the left, the order receipt on the right
-function menubox(T) {
-  const dishes = [['La clásica', '8,50 €', 1], ['Patatas fritas', '3,00 €', 1], ['Croquetas caseras', '6,20 €', 0]];
-  const parts = [];
-  dishes.forEach(([n, p, q], i) => {
-    const y = V.y + 40 + i * 44;
-    parts.push(`<text x="36" y="${y}" font-family="${SANS}" font-size="13" fill="${T.text}">${n}</text>`);
-    parts.push(`<text x="36" y="${y + 17}" font-family="${MONO}" font-size="11" fill="${T.faint}">${p}</text>`);
-    parts.push(`<rect x="208" y="${y - 14}" width="72" height="26" rx="8" fill="${q ? T.surface2 : 'none'}" stroke="${T.line}"/>`);
-    parts.push(`<text x="222" y="${y + 4}" font-family="${MONO}" font-size="13" fill="${T.faint}" text-anchor="middle">−</text>`);
-    parts.push(`<text x="244" y="${y + 4}" font-family="${MONO}" font-size="13" fill="${q ? T.text : T.faint}" text-anchor="middle">${q}</text>`);
-    parts.push(`<text x="266" y="${y + 4}" font-family="${MONO}" font-size="13" fill="${q ? T.accent : T.faint}" text-anchor="middle">+</text>`);
-    if (i < dishes.length - 1) parts.push(`<line x1="36" y1="${y + 26}" x2="280" y2="${y + 26}" stroke="${T.line}" stroke-opacity=".6"/>`);
-  });
-  // receipt with a torn bottom edge
-  const rx = 308, ry = V.y + 16, rw = 136, rh = 136;
-  let torn = `M${rx} ${ry} H${rx + rw} V${ry + rh}`;
-  for (let x = rx + rw; x > rx; x -= 8) torn += ` L${x - 4} ${ry + rh + 5} L${Math.max(x - 8, rx)} ${ry + rh}`;
-  parts.push(`<path d="${torn} Z" fill="${T.paper}" stroke="${T.line}" stroke-opacity=".5"/>`);
-  const ink = '#17161d', inkMuted = '#6b6774';
-  parts.push(`<text x="${rx + 14}" y="${ry + 24}" font-family="${MONO}" font-size="10" fill="${inkMuted}">PEDIDO · ALEX</text>`);
-  [['La clásica', '8,50'], ['Patatas fritas', '3,00']].forEach(([n, p], i) => {
-    const y = ry + 50 + i * 20;
-    parts.push(`<text x="${rx + 14}" y="${y}" font-family="${SANS}" font-size="11" fill="${ink}">${n}</text>`);
-    parts.push(`<text x="${rx + rw - 14}" y="${y}" font-family="${MONO}" font-size="11" fill="${ink}" text-anchor="end">${p}</text>`);
-  });
-  parts.push(`<line x1="${rx + 14}" y1="${ry + 96}" x2="${rx + rw - 14}" y2="${ry + 96}" stroke="${inkMuted}" stroke-dasharray="2 3"/>`);
-  parts.push(`<text x="${rx + 14}" y="${ry + 118}" font-family="${SANS}" font-size="12" font-weight="600" fill="${ink}">Total</text>`);
-  parts.push(`<text x="${rx + rw - 14}" y="${ry + 118}" font-family="${MONO}" font-size="12" font-weight="600" fill="${ink}" text-anchor="end">11,50 €</text>`);
-  return parts.map((p) => '    ' + p).join('\n');
-}
-
-// RTLS: a heatmap of samples on the floor plan, and a playback bar that keeps the signal gap
-function rtls(T) {
-  const px = 36, py = V.y + 12, pw = 408, ph = 112;
-  const route = [[20, 96], [20, 40], [110, 40], [110, 16], [250, 16], [250, 72], [330, 72], [330, 96], [392, 96]];
-  const segs = [];
-  let total = 0;
-  for (let i = 1; i < route.length; i++) {
-    const [ax, ay] = route[i - 1], [bx, by] = route[i];
-    const len = Math.hypot(bx - ax, by - ay);
-    segs.push({ ax, ay, bx, by, len, start: total });
-    total += len;
-  }
-  const nearest = (x, y) => {
-    let best = { d: Infinity, t: 0 };
-    for (const s of segs) {
-      const k = Math.max(0, Math.min(1, ((x - s.ax) * (s.bx - s.ax) + (y - s.ay) * (s.by - s.ay)) / (s.len * s.len)));
-      const d = Math.hypot(x - (s.ax + k * (s.bx - s.ax)), y - (s.ay + k * (s.by - s.ay)));
-      if (d < best.d) best = { d, t: (s.start + k * s.len) / total };
-    }
-    return best;
-  };
-  const at = (t) => {
-    const dist = t * total;
-    const s = segs.find((s) => dist <= s.start + s.len) ?? segs.at(-1);
-    const k = (dist - s.start) / s.len;
-    return [s.ax + k * (s.bx - s.ax), s.ay + k * (s.by - s.ay)];
-  };
-  const gap = [0.55, 0.62], head = 0.7;
-  const parts = [`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="6" fill="${T.bg}" stroke="${T.line}"/>`];
-  const cell = 8;
-  for (let cy = 0; cy < ph / cell - 0.5; cy++) {
-    for (let cx = 0; cx < pw / cell; cx++) {
-      const x = cx * cell + cell / 2, y = cy * cell + cell / 2;
-      const { d, t } = nearest(x, y);
-      if (t > gap[0] && t < gap[1]) continue;
-      const noise = 0.65 + 0.35 * Math.abs(Math.sin(cx * 12.9898 + cy * 78.233));
-      const o = Math.pow(Math.max(0, 1 - d / 15), 1.3) * 0.9 * noise;
-      if (o < 0.05) continue;
-      parts.push(`<rect x="${px + cx * cell + 1}" y="${py + cy * cell + 1}" width="6" height="6" rx="1.5" fill="${T.accent}" fill-opacity="${r(o * 100) / 100}"/>`);
-    }
-  }
-  parts.push(`<g stroke="${T.line}" stroke-width="2" stroke-linecap="round"><line x1="${px + 64}" y1="${py}" x2="${px + 64}" y2="${py + 28}"/><line x1="${px + 180}" y1="${py + ph}" x2="${px + 180}" y2="${py + 52}"/><line x1="${px + 290}" y1="${py + 44}" x2="${px + pw}" y2="${py + 44}"/></g>`);
-  const [hx, hy] = at(head);
-  parts.push(`<circle cx="${r(px + hx)}" cy="${r(py + hy)}" r="9" fill="${T.accent}" fill-opacity=".2"/>`);
-  parts.push(`<circle cx="${r(px + hx)}" cy="${r(py + hy)}" r="4" fill="${T.text}"/>`);
-  // playback bar
-  const ty = V.y + 146, x = (t) => r(px + t * pw);
-  parts.push(`<line x1="${px}" y1="${ty}" x2="${x(gap[0])}" y2="${ty}" stroke="${T.accent}" stroke-width="3" stroke-linecap="round"/>`);
-  parts.push(`<line x1="${x(gap[0])}" y1="${ty}" x2="${x(gap[1])}" y2="${ty}" stroke="${T.faint}" stroke-width="1.5" stroke-dasharray="2 3"/>`);
-  parts.push(`<line x1="${x(gap[1])}" y1="${ty}" x2="${x(head)}" y2="${ty}" stroke="${T.accent}" stroke-width="3" stroke-linecap="round"/>`);
-  parts.push(`<line x1="${x(head)}" y1="${ty}" x2="${px + pw}" y2="${ty}" stroke="${T.line}" stroke-width="3" stroke-linecap="round"/>`);
-  parts.push(`<circle cx="${x(head)}" cy="${ty}" r="6" fill="${T.text}"/>`);
-  parts.push(`<text x="${x((gap[0] + gap[1]) / 2)}" y="${ty + 18}" font-family="${MONO}" font-size="10" fill="${T.faint}" text-anchor="middle">no signal</text>`);
-  parts.push(`<text x="${px}" y="${ty + 18}" font-family="${MONO}" font-size="10" fill="${T.faint}">09:12</text>`);
-  parts.push(`<text x="${px + pw}" y="${ty + 18}" font-family="${MONO}" font-size="10" fill="${T.faint}" text-anchor="end">09:40</text>`);
-  return parts.map((p) => '    ' + p).join('\n');
-}
-
-// SanrioGang: a collage of polaroids with tape, one is a video, one a song
-function sanriogang(T) {
-  const polaroid = (cx, cy, a, inner) => {
-    const w = 116, h = 132, x = cx - w / 2, y = cy - h / 2;
-    return `<g transform="rotate(${a} ${cx} ${cy})">
-      <rect x="${x + 2}" y="${y + 3}" width="${w}" height="${h}" rx="3" fill="#000" fill-opacity=".18"/>
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${T.paper}" stroke="${T.line}" stroke-opacity=".5"/>
-      <rect x="${x + 8}" y="${y + 8}" width="${w - 16}" height="${h - 38}" fill="${T.photo}"/>
-      ${inner(x + 8, y + 8, w - 16, h - 38)}
-      <rect x="${cx - 22}" y="${y - 8}" width="44" height="16" fill="${T.accent}" fill-opacity=".35" transform="rotate(${-a * 1.5} ${cx} ${y})"/>
-    </g>`;
-  };
-  const landscape = (x, y, w, h) => `<circle cx="${x + w * 0.7}" cy="${y + h * 0.32}" r="10" fill="${T.photoInk}"/><path d="M${x} ${y + h} L${x + w * 0.35} ${y + h * 0.45} L${x + w * 0.6} ${y + h * 0.75} L${x + w * 0.75} ${y + h * 0.6} L${x + w} ${y + h} Z" fill="${T.photoInk}"/>`;
-  const video = (x, y, w, h) => `<circle cx="${x + w / 2}" cy="${y + h / 2}" r="16" fill="${T.paper}" fill-opacity=".9"/><path d="M${x + w / 2 - 5} ${y + h / 2 - 8} L${x + w / 2 + 9} ${y + h / 2} L${x + w / 2 - 5} ${y + h / 2 + 8} Z" fill="#17161d"/>`;
-  const song = (x, y, w, h) => {
-    const bars = [6, 14, 22, 12, 30, 18, 26, 10, 20, 34, 16, 24, 8, 18, 12];
-    const bw = 4, g = (w - 16 - bars.length * bw) / (bars.length - 1);
-    return bars.map((b, i) => `<rect x="${r(x + 8 + i * (bw + g))}" y="${r(y + h / 2 - b / 2)}" width="${bw}" height="${b}" rx="2" fill="${T.accent}"/>`).join('');
-  };
-  const caption = (cx, cy, a, text) => `<text x="${cx}" y="${cy + 54}" font-family="${MONO}" font-size="10" fill="#6b6774" text-anchor="middle" transform="rotate(${a} ${cx} ${cy})">${text}</text>`;
-  return [
-    polaroid(118, 112, -8, landscape), caption(118, 112, -8, 'fotos'),
-    polaroid(240, 104, 4, video), caption(240, 104, 4, 'vídeos'),
-    polaroid(362, 114, -3, song), caption(362, 114, -3, 'canciones'),
-  ].map((p) => '    ' + p).join('\n');
-}
+// crop: the region of the 1440x960 screenshot to show, at the visual's 2.2:1 ratio
+const ratio = V.w / V.h;
+const crop = (x, y, w) => ({ x, y, w, h: w / ratio });
 
 const cards = [
-  { id: 'skinfolio', name: 'Skinfolio', desc: 'My League collection, synced from the game client', stack: 'React · TypeScript · Node.js · Supabase', visual: skinfolio },
-  { id: 'menubox', name: 'MenuBox', desc: 'Team lunch orders with menus from 14 restaurants', stack: 'React · TypeScript · Python · Playwright', visual: menubox },
-  { id: 'rtls', name: 'RTLS', desc: 'Indoor positioning with UWB and route replay', stack: 'Python · MQTT · PostgreSQL · FastAPI · React', visual: rtls },
-  { id: 'sanriogang', name: 'SanrioGang Archive', desc: 'Songs, photos and memories of a band, as a collage', stack: 'Design and development', visual: sanriogang },
+  { id: 'skinfolio', name: 'Skinfolio', desc: 'My League collection, synced from the game client', stack: 'React · TypeScript · Node.js · Supabase', file: 'skinfolio.jpg', crop: crop(136, 166, 840) },
+  { id: 'menubox', name: 'MenuBox', desc: 'Team lunch orders with menus from 14 restaurants', stack: 'React · TypeScript · Python · Playwright', file: 'menubox.jpg', crop: crop(60, 140, 1320) },
+  { id: 'rtls', name: 'RTLS', desc: 'Indoor positioning with UWB and route replay', stack: 'Python · MQTT · PostgreSQL · FastAPI · React', file: 'rtls.jpg', crop: crop(350, 468, 660) },
+  { id: 'sanriogang', name: 'SanrioGang Archive', desc: 'Songs, photos and memories of a band, as a collage', stack: 'Design and development', file: 'sanriogang.jpg', crop: crop(0, 30, 1440) },
 ];
 
 for (const [mode, T] of Object.entries(themes)) {
   writeFileSync(join(out, `header-${mode}.svg`), header(T));
-  for (const c of cards) writeFileSync(join(out, `${c.id}-${mode}.svg`), card(T, { ...c, visual: c.visual(T) }));
+  for (const c of cards) writeFileSync(join(out, `${c.id}-${mode}.svg`), card(T, c));
 }
 console.log('done');
