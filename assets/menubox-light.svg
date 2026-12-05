@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 296" width="480" height="296" role="img" aria-labelledby="t-menubox d-menubox">
+  <title id="t-menubox">MenuBox</title>
+  <desc id="d-menubox">Team lunch orders with menus from 14 restaurants</desc>
+  <defs><clipPath id="clip-menubox"><rect x="20" y="20" width="440" height="172" rx="10"/></clipPath></defs>
+  <rect width="480" height="296" rx="14" fill="#f6f4f0"/>
+  <rect x=".5" y=".5" width="479" height="295" rx="13.5" fill="none" stroke="#cfcbd6"/>
+  <rect x="20" y="20" width="440" height="172" rx="10" fill="#ebe8e2"/>
+  <g clip-path="url(#clip-menubox)">
+    <text x="36" y="60" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#17161d">La clásica</text>
+    <text x="36" y="77" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#8d8996">8,50 €</text>
+    <rect x="208" y="46" width="72" height="26" rx="8" fill="#e0dcd4" stroke="#cfcbd6"/>
+    <text x="222" y="64" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#8d8996" text-anchor="middle">−</text>
+    <text x="244" y="64" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#17161d" text-anchor="middle">1</text>
+    <text x="266" y="64" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#5b4fd1" text-anchor="middle">+</text>
+    <line x1="36" y1="86" x2="280" y2="86" stroke="#cfcbd6" stroke-opacity=".6"/>
+    <text x="36" y="104" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#17161d">Patatas fritas</text>
+    <text x="36" y="121" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#8d8996">3,00 €</text>
+    <rect x="208" y="90" width="72" height="26" rx="8" fill="#e0dcd4" stroke="#cfcbd6"/>
+    <text x="222" y="108" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#8d8996" text-anchor="middle">−</text>
+    <text x="244" y="108" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#17161d" text-anchor="middle">1</text>
+    <text x="266" y="108" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#5b4fd1" text-anchor="middle">+</text>
+    <line x1="36" y1="130" x2="280" y2="130" stroke="#cfcbd6" stroke-opacity=".6"/>
+    <text x="36" y="148" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#17161d">Croquetas caseras</text>
+    <text x="36" y="165" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#8d8996">6,20 €</text>
+    <rect x="208" y="134" width="72" height="26" rx="8" fill="none" stroke="#cfcbd6"/>
+    <text x="222" y="152" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#8d8996" text-anchor="middle">−</text>
+    <text x="244" y="152" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#8d8996" text-anchor="middle">0</text>
+    <text x="266" y="152" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" fill="#8d8996" text-anchor="middle">+</text>
+    <path d="M308 36 H444 V172 L440 177 L436 172 L432 177 L428 172 L424 177 L420 172 L416 177 L412 172 L408 177 L404 172 L400 177 L396 172 L392 177 L388 172 L384 177 L380 172 L376 177 L372 172 L368 177 L364 172 L360 177 L356 172 L352 177 L348 172 L344 177 L340 172 L336 177 L332 172 L328 177 L324 172 L320 177 L316 172 L312 177 L308 172 Z" fill="#ffffff" stroke="#cfcbd6" stroke-opacity=".5"/>
+    <text x="322" y="60" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#6b6774">PEDIDO · ALEX</text>
+    <text x="322" y="86" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#17161d">La clásica</text>
+    <text x="430" y="86" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#17161d" text-anchor="end">8,50</text>
+    <text x="322" y="106" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#17161d">Patatas fritas</text>
+    <text x="430" y="106" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#17161d" text-anchor="end">3,00</text>
+    <line x1="322" y1="132" x2="430" y2="132" stroke="#6b6774" stroke-dasharray="2 3"/>
+    <text x="322" y="154" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#17161d">Total</text>
+    <text x="430" y="154" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="600" fill="#17161d" text-anchor="end">11,50 €</text>
+  </g>
+  <text x="20" y="228" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#17161d">MenuBox</text>
+  <text x="20" y="252" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#5d5966">Team lunch orders with menus from 14 restaurants</text>
+  <text x="20" y="276" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="12" fill="#8d8996">React · TypeScript · Python · Playwright</text>
+</svg>

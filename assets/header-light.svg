@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">Carlos Chanuar, full-stack developer</title>
+  <desc id="desc">A small floor plan where four UWB anchors track a moving tag.</desc>
+  <style>
+    .sans { font-family: 'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; }
+    .rise { opacity: 0; animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+    .d1 { animation-delay: .1s; } .d2 { animation-delay: .2s; } .d3 { animation-delay: .3s; } .d4 { animation-delay: .4s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .underline { stroke-dasharray: 140; stroke-dashoffset: 140; animation: draw 1s .5s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .plan { opacity: 0; animation: fade 1s .4s ease forwards; }
+    @keyframes fade { to { opacity: 1; } }
+  </style>
+
+  <rect width="960" height="280" rx="16" fill="#f6f4f0"/>
+  <rect x=".5" y=".5" width="959" height="279" rx="15.5" fill="none" stroke="#cfcbd6"/>
+
+  <text x="48" y="80" class="mono rise d1" font-size="14" fill="#5d5966">chanuar.com</text>
+  <text x="46" y="140" class="sans rise d2" font-size="52" font-weight="600" fill="#17161d" letter-spacing="-1">Carlos Chanuar</text>
+  <line x1="48" y1="156" x2="188" y2="156" stroke="#5b4fd1" stroke-width="3" stroke-linecap="round" class="underline"/>
+  <text x="48" y="196" class="sans rise d3" font-size="22" font-weight="500" fill="#5b4fd1">Full-stack developer</text>
+  <text x="48" y="228" class="sans rise d4" font-size="16" fill="#5d5966">Internal tools, data and AI agents at Bitbox / IKEA</text>
+
+  <g class="plan">
+    <rect x="628" y="44" width="284" height="192" rx="8" fill="#ebe8e2" stroke="#cfcbd6"/>
+    <g stroke="#cfcbd6" stroke-width="2" stroke-linecap="round">
+      <line x1="710" y1="44" x2="710" y2="100"/>
+      <line x1="700" y1="164" x2="788" y2="164"/>
+      <line x1="852" y1="164" x2="852" y2="236"/>
+      <line x1="788" y1="104" x2="860" y2="104"/>
+      <line x1="900" y1="104" x2="912" y2="104"/>
+    </g>
+    <path d="M665 205 V125 H745 V75 H880 V140 H820 V205 Z" fill="none" stroke="#5b4fd1" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <g stroke="#5b4fd1" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 4">
+      <line x1="640" y1="55"><animate attributeName="x2" dur="14s" repeatCount="indefinite" values="665;665;745;745;880;880;820;820;665" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/><animate attributeName="y2" dur="14s" repeatCount="indefinite" values="205;125;125;75;75;140;140;205;205" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/></line>
+      <line x1="900" y1="55"><animate attributeName="x2" dur="14s" repeatCount="indefinite" values="665;665;745;745;880;880;820;820;665" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/><animate attributeName="y2" dur="14s" repeatCount="indefinite" values="205;125;125;75;75;140;140;205;205" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/></line>
+      <line x1="640" y1="225"><animate attributeName="x2" dur="14s" repeatCount="indefinite" values="665;665;745;745;880;880;820;820;665" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/><animate attributeName="y2" dur="14s" repeatCount="indefinite" values="205;125;125;75;75;140;140;205;205" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/></line>
+      <line x1="900" y1="225"><animate attributeName="x2" dur="14s" repeatCount="indefinite" values="665;665;745;745;880;880;820;820;665" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/><animate attributeName="y2" dur="14s" repeatCount="indefinite" values="205;125;125;75;75;140;140;205;205" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/></line>
+    </g>
+    <g fill="none" stroke="#5b4fd1">
+      <circle cx="640" cy="55" r="4"><animate attributeName="r" values="4;22" dur="2.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle>
+      <circle cx="900" cy="55" r="4"><animate attributeName="r" values="4;22" dur="2.4s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0" dur="2.4s" begin="0.6s" repeatCount="indefinite"/></circle>
+      <circle cx="640" cy="225" r="4"><animate attributeName="r" values="4;22" dur="2.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+      <circle cx="900" cy="225" r="4"><animate attributeName="r" values="4;22" dur="2.4s" begin="1.7999999999999998s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0" dur="2.4s" begin="1.7999999999999998s" repeatCount="indefinite"/></circle>
+    </g>
+    <g fill="#17161d">
+      <rect x="636" y="51" width="8" height="8" transform="rotate(45 640 55)"/>
+      <rect x="896" y="51" width="8" height="8" transform="rotate(45 900 55)"/>
+      <rect x="636" y="221" width="8" height="8" transform="rotate(45 640 225)"/>
+      <rect x="896" y="221" width="8" height="8" transform="rotate(45 900 225)"/>
+    </g>
+    <circle r="11" fill="#5b4fd1" fill-opacity="0.18"><animate attributeName="cx" dur="14s" repeatCount="indefinite" values="665;665;745;745;880;880;820;820;665" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/><animate attributeName="cy" dur="14s" repeatCount="indefinite" values="205;125;125;75;75;140;140;205;205" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/></circle>
+    <circle r="4.5" fill="#5b4fd1" fill-opacity="1"><animate attributeName="cx" dur="14s" repeatCount="indefinite" values="665;665;745;745;880;880;820;820;665" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/><animate attributeName="cy" dur="14s" repeatCount="indefinite" values="205;125;125;75;75;140;140;205;205" keyTimes="0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1"/></circle>
+    <text x="628" y="260" class="mono" font-size="11" fill="#5d5966">tag 01 · 4 anchors · uwb</text>
+    <text x="912" y="260" class="mono" font-size="11" fill="#8d8996" text-anchor="end">replay</text>
+  </g>
+</svg>

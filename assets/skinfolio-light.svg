@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 296" width="480" height="296" role="img" aria-labelledby="t-skinfolio d-skinfolio">
+  <title id="t-skinfolio">Skinfolio</title>
+  <desc id="d-skinfolio">My League collection, synced from the game client</desc>
+  <defs><clipPath id="clip-skinfolio"><rect x="20" y="20" width="440" height="172" rx="10"/></clipPath></defs>
+  <rect width="480" height="296" rx="14" fill="#f6f4f0"/>
+  <rect x=".5" y=".5" width="479" height="295" rx="13.5" fill="none" stroke="#cfcbd6"/>
+  <rect x="20" y="20" width="440" height="172" rx="10" fill="#ebe8e2"/>
+  <g clip-path="url(#clip-skinfolio)">
+    <rect x="37" y="32" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M41 72 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="67" cy="40" r="3" fill="#5b4fd1"/>
+    <rect x="83" y="32" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M87 72 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="113" cy="40" r="3" fill="#8d8996"/>
+    <rect x="129.5" y="32.5" width="37" height="43" rx="5.5" fill="none" stroke="#cfcbd6" stroke-dasharray="3 3"/>
+    <rect x="175" y="32" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M179 72 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="205" cy="40" r="3" fill="#8d8996"/>
+    <rect x="221" y="32" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M225 72 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="251" cy="40" r="3" fill="#17161d"/>
+    <rect x="267.5" y="32.5" width="37" height="43" rx="5.5" fill="none" stroke="#cfcbd6" stroke-dasharray="3 3"/>
+    <rect x="313" y="32" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M317 72 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="343" cy="40" r="3" fill="#8d8996"/>
+    <rect x="359" y="32" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M363 72 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="389" cy="40" r="3" fill="#5b4fd1"/>
+    <rect x="405" y="32" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M409 72 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="435" cy="40" r="3" fill="#8d8996"/>
+    <rect x="37.5" y="84.5" width="37" height="43" rx="5.5" fill="none" stroke="#cfcbd6" stroke-dasharray="3 3"/>
+    <rect x="83" y="84" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M87 124 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="113" cy="92" r="3" fill="#8d8996"/>
+    <rect x="129" y="84" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M133 124 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="159" cy="92" r="3" fill="#8d8996"/>
+    <rect x="175" y="84" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M179 124 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="205" cy="92" r="3" fill="#17161d"/>
+    <rect x="172.5" y="81.5" width="43" height="49" rx="8" fill="none" stroke="#5b4fd1" stroke-width="1.5"/>
+    <rect x="221.5" y="84.5" width="37" height="43" rx="5.5" fill="none" stroke="#cfcbd6" stroke-dasharray="3 3"/>
+    <rect x="267" y="84" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M271 124 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="297" cy="92" r="3" fill="#5b4fd1"/>
+    <rect x="313" y="84" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M317 124 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="343" cy="92" r="3" fill="#8d8996"/>
+    <rect x="359.5" y="84.5" width="37" height="43" rx="5.5" fill="none" stroke="#cfcbd6" stroke-dasharray="3 3"/>
+    <rect x="405" y="84" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M409 124 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="435" cy="92" r="3" fill="#17161d"/>
+    <rect x="37" y="136" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M41 176 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="67" cy="144" r="3" fill="#8d8996"/>
+    <rect x="83" y="136" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M87 176 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="113" cy="144" r="3" fill="#8d8996"/>
+    <rect x="129.5" y="136.5" width="37" height="43" rx="5.5" fill="none" stroke="#cfcbd6" stroke-dasharray="3 3"/>
+    <rect x="175.5" y="136.5" width="37" height="43" rx="5.5" fill="none" stroke="#cfcbd6" stroke-dasharray="3 3"/>
+    <rect x="221" y="136" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M225 176 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="251" cy="144" r="3" fill="#8d8996"/>
+    <rect x="267.5" y="136.5" width="37" height="43" rx="5.5" fill="none" stroke="#cfcbd6" stroke-dasharray="3 3"/>
+    <rect x="313" y="136" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M317 176 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="343" cy="144" r="3" fill="#8d8996"/>
+    <rect x="359" y="136" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M363 176 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="389" cy="144" r="3" fill="#17161d"/>
+    <rect x="405" y="136" width="38" height="44" rx="6" fill="#e0dcd4"/>
+    <path d="M409 176 l10 -14 l7 8 l5 -6 l12 12 z" fill="#b9b3a9" opacity=".7"/>
+    <circle cx="435" cy="144" r="3" fill="#8d8996"/>
+  </g>
+  <text x="20" y="228" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#17161d">Skinfolio</text>
+  <text x="20" y="252" font-family="'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#5d5966">My League collection, synced from the game client</text>
+  <text x="20" y="276" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="12" fill="#8d8996">React · TypeScript · Node.js · Supabase</text>
+</svg>
