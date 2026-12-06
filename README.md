@@ -10,10 +10,13 @@
   <img alt="Building internal tools at Bitbox / IKEA. Setting up how my team works with AI agents. Tracking a tag through a pharmacy with UWB. Syncing my League skins to Supabase." src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1600&color=5B4FD1&width=520&lines=Building+internal+tools+at+Bitbox+%2F+IKEA;Setting+up+how+my+team+works+with+AI+agents;Tracking+a+tag+through+a+pharmacy+with+UWB;Syncing+my+League+skins+to+Supabase">
 </picture>
 
-Full-stack developer at **Bitbox / IKEA**. I build tools for the support team and I'm setting up how the department works with AI agents. Studying Computer Engineering remotely on the side.
+Hey! I'm Carlos, a full-stack developer from the Canary Islands. At **Bitbox / IKEA**, I build tools for the support team and help my department adopt AI agents. I'm also studying Computer Engineering.
+
+**[Explore the portfolio](https://chanuar.com/en)**
 
 ### What I'm working on
 
+- My [data structures and algorithms notebook](https://github.com/chanuar/dsa). I'm working through the [Euclidean algorithm](https://github.com/chanuar/dsa/tree/main/01-math/euclidean-algorithm) by hand before implementing it in Java and Python.
 - An agent harness and an agent-assisted development workflow that my department is starting to adopt
 - A helpdesk analytics tool where AI agents query the data and LLMs categorize incoming tickets, on a PostgreSQL model I designed (normalized to 5NF)
 - The SQL behind monthly statements sent to hundreds of thousands of users
