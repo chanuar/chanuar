@@ -122,7 +122,7 @@ const crop = (x, y, w) => ({ x, y, w, h: w / ratio });
 const cards = [
   { id: 'skinfolio', name: 'Skinfolio', desc: 'My League collection, synced from the game client', stack: 'React · TypeScript · Node.js · Supabase', file: 'skinfolio.jpg', crop: crop(136, 166, 840) },
   { id: 'menubox', name: 'MenuBox', desc: 'Team lunch orders with menus from 14 restaurants', stack: 'React · TypeScript · Python · Playwright', file: 'menubox.jpg', crop: crop(60, 140, 1320) },
-  { id: 'rtls', name: 'RTLS', desc: 'Indoor positioning with UWB and route replay', stack: 'Python · MQTT · PostgreSQL · FastAPI · React', file: 'rtls.jpg', crop: crop(330, 330, 1100) },
+  { id: 'rtls', name: 'RTLS', desc: 'Indoor positioning with UWB and route replay', stack: 'Python · MQTT · PostgreSQL · FastAPI · React', file: 'rtls.jpg', crop: crop(70, 425, 880) },
   { id: 'sanriogang', name: 'SanrioGang Archive', desc: 'Songs, photos and memories of a band, as a collage', stack: 'Design and development', file: 'sanriogang.jpg', crop: crop(0, 30, 1440) },
 ];
 
