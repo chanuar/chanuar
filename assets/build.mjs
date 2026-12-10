@@ -23,8 +23,6 @@ const SANS = "'Space Grotesk', 'Segoe UI', -apple-system, Helvetica, Arial, sans
 const MONO = "ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace";
 const r = (n) => Math.round(n * 10) / 10;
 
-// ---------- header ----------
-
 function header(T) {
   const keyTimes = '0;.1159;.2319;.3043;.5;.5942;.6812;.7754;1';
   const xs = '665;665;745;745;880;880;820;820;665';
@@ -87,16 +85,14 @@ function header(T) {
 `;
 }
 
-// ---------- project cards ----------
-// Each card frames a real screenshot from assets/shots (1440x960), cropped to the visual area.
-
 const W = 480, H = 324, PAD = 20;
+const SHOT = { w: 1440, h: 960 };
 const V = { x: PAD, y: PAD, w: W - PAD * 2, h: 200 };
 
 function shot(file, crop) {
   const data = readFileSync(join(out, 'shots', file)).toString('base64');
   const s = V.w / crop.w;
-  return `<image href="data:image/jpeg;base64,${data}" x="${r(V.x - crop.x * s)}" y="${r(V.y - crop.y * s)}" width="${r(1440 * s)}" height="${r(960 * s)}" preserveAspectRatio="none"/>`;
+  return `<image href="data:image/jpeg;base64,${data}" x="${r(V.x - crop.x * s)}" y="${r(V.y - crop.y * s)}" width="${r(SHOT.w * s)}" height="${r(SHOT.h * s)}" preserveAspectRatio="none"/>`;
 }
 
 function card(T, { id, name, desc, stack, file, crop }) {
@@ -115,7 +111,6 @@ function card(T, { id, name, desc, stack, file, crop }) {
 `;
 }
 
-// crop: the region of the 1440x960 screenshot to show, at the visual's 2.2:1 ratio
 const ratio = V.w / V.h;
 const crop = (x, y, w) => ({ x, y, w, h: w / ratio });
 
