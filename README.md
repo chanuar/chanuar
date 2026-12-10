@@ -16,7 +16,7 @@ Hey! I'm Carlos, a full-stack developer from the Canary Islands. At **Bitbox / I
 
 ### What I'm working on
 
-- My [data structures and algorithms notebook](https://github.com/chanuar/dsa). I'm working through the [Euclidean algorithm](https://github.com/chanuar/dsa/tree/main/01-math/euclidean-algorithm) by hand before implementing it in Java and Python.
+- My [data structures and algorithms notebook](https://github.com/chanuar/dsa). I finished the [Euclidean algorithm](https://github.com/chanuar/dsa/tree/main/01-math/euclidean-algorithm) and I'm now working through the [Sieve of Eratosthenes](https://github.com/chanuar/dsa/tree/main/01-math/sieve-of-eratosthenes) by hand before implementing it in Java and Python.
 - An agent harness and an agent-assisted development workflow that my department is starting to adopt
 - A helpdesk analytics tool where AI agents query the data and LLMs categorize incoming tickets, on a PostgreSQL model I designed (normalized to 5NF)
 - The SQL behind monthly statements sent to hundreds of thousands of users
